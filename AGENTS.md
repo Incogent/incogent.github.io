@@ -11,3 +11,19 @@
 ## Site maintenance
 
 - Follow the build and asset cache-version instructions in `README.md`.
+
+## Project tracking
+
+- For every requested repository change, including documentation, plans and agent instructions,
+  follow [ProjectTracking.md](Docs/ProjectTracking.md) unless the user overrides tracking. Resolve
+  the matching task before editing even when the request contains no Trello link. Reuse an existing
+  card or create one for the requested scope on its owning goal board.
+- Keep meaningful work-state changes, scoped completion evidence, the owning companion checklist
+  and roadmap index consistent. Routine card creation and status/description updates for requested
+  work are part of this workflow; do not wait for a separate reminder or confirmation.
+- If Trello access or an update fails, report the exact missed update in the final response and
+  preserve it in the task handoff. Continue independently authorized repository work where possible;
+  never silently omit tracking or require new accounts, paid features or automatic synchronization.
+- Trello is the human-facing view; cards do not override approved scope/order or authorize new
+  features or CI/CD execution. Ordinary read-only questions need no new card unless requested or
+  they change an existing task's tracked status.
