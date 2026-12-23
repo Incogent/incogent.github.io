@@ -28,6 +28,11 @@ node scripts/validate-site.mjs
 
 The generator creates the locale directory and the complete Incogent route set. Do not copy or hand-maintain generated pages from another locale.
 
+It also creates `/{locale}/contact/` shortcuts to each homepage's `#contact`
+section. `/contact/` follows a same-site localized referrer, then supported browser
+language preferences, then the default locale. JavaScript-disabled visitors use
+the default; explicit localized shortcuts keep their locale in either case.
+
 ## Removed inherited output
 
 The former non-English directories contained Sushi Ben pages, not Incogent translations. Those generated files were removed. Their deletion does not change the locale-aware source design described above.

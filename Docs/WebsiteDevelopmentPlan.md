@@ -1,6 +1,6 @@
 # Incogent Website Development Plan
 
-Last updated: 2026-10-25
+Last updated: 2026-12-23
 
 > Current functional status, download architecture, and prioritized next work are recorded in [SiteAuditAndCompletionPlan.md](SiteAuditAndCompletionPlan.md). That audit is authoritative where it adds newer implementation findings to this original development plan.
 
@@ -167,7 +167,11 @@ The active Incogent implementation is intentionally self-contained. Sushi Ben-sp
         `-- index.html
 ```
 
-The root page continues to detect an available browser locale and redirect to the matching generated locale, falling back to `/en/`.
+The root page currently redirects to the configured default locale (`/en/`).
+The build-managed `/contact/` shortcut selects an enabled locale from a same-site
+localized referrer, then browser language preferences, then the configured default,
+and forwards to `/{locale}/#contact`. Explicit `/{locale}/contact/` shortcuts retain
+their locale. Without JavaScript, the unlocalized shortcut uses the default locale.
 
 ### Eventual Primary Navigation
 
