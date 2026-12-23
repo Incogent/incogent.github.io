@@ -13,8 +13,13 @@ Last updated: 2026-12-23
   generated-site validation checks their targets and anchors.
 - Validation: contact redirect routing/fallback tests, policy, localization, build,
   generated-site and documentation checks pass. Existing pricing tests pass.
-- Push authorized to the existing feature branch. Public publication remains a
-  separate step; public purchasing stays inactive.
+- [x] Published to production main in `25d8afa` with explicit owner authorization,
+  preserving newer site changes and the purchase pause. GitHub validation
+  `51440125755` passed. Live `/contact/` and `/en/contact/` return HTTP 200 with
+  the localized redirect and no-JavaScript fallback; `/en/` contains `#contact`.
+  GitHub Pages deployment `51440121037` succeeded. A fresh headless Edge probe
+  returned no DOM in this environment; routing is covered by isolated script
+  execution and the production HTML/anchor checks above.
 
 ## macOS download UX — published for review (2026-10-25)
 
