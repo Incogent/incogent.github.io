@@ -4,6 +4,7 @@ import { BLACKBIRD_PURCHASING_ENABLED, validatePricingCatalog } from './blackbir
 import {
   canonicalUrl,
   CONTACT_FORM_ENDPOINT,
+  DEFAULT_LOCALE,
   DOWNLOAD_URLS,
   LOCALES,
   PAGES,
@@ -84,6 +85,13 @@ for (const locale of Object.keys(LOCALES)) {
 validateRedirect("index.html", "/en/", canonicalUrl("en", ""));
 for (const page of PAGES.filter((item) => item.route)) {
   validateRedirect(`${page.route}/index.html`, `/en/${page.route}/`, canonicalUrl("en", page.route));
+}
+validateRedirect("contact/index.html", `/${DEFAULT_LOCALE}/#contact`, `${canonicalUrl(DEFAULT_LOCALE)}#contact`);
+validateDocumentLinks(path.join(root, "contact/index.html"), read("contact/index.html"));
+for (const locale of Object.keys(LOCALES)) {
+  const file = `${locale}/contact/index.html`;
+  validateRedirect(file, `/${locale}/#contact`, `${canonicalUrl(locale)}#contact`);
+  validateDocumentLinks(path.join(root, file), read(file));
 }
 
 const sitemap = read("sitemap.xml");

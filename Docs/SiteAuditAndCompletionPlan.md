@@ -1,6 +1,20 @@
 # Incogent Site Completion Plan
 
-Last updated: 2026-10-29
+Last updated: 2026-12-23
+
+## Language-aware contact shortcut (2026-12-23)
+
+- [x] Build-managed `/contact/` forwards to the localized homepage's `#contact`
+  section. A same-site localized referrer takes precedence over supported browser
+  languages, with the configured default as fallback. English is the only active
+  locale today. Each enabled `/{locale}/contact/` alias preserves its explicit locale.
+- [x] No-JavaScript refresh and a visible contact link provide a default-language
+  fallback. Aliases are noindex and canonicalize to the actual contact section;
+  generated-site validation checks their targets and anchors.
+- Validation: contact redirect routing/fallback tests, policy, localization, build,
+  generated-site and documentation checks pass. Existing pricing tests pass.
+- Push authorized to the existing feature branch. Public publication remains a
+  separate step; public purchasing stays inactive.
 
 ## Editable general license notes (2026-10-29)
 

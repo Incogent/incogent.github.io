@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Redirecting | Incogent</title><link rel="canonical" href="https://www.incogent.io/en/#contact"><script>
+(() => {
+  const { locale, locales, defaultLocale } = {"locale":"en","locales":{"en":{"htmlLang":"en","hreflang":"en","ogLocale":"en_US","nativeName":"English"}},"defaultLocale":"en"};
+  const available = Object.keys(locales);
+  let selected = locale;
+  if (!selected) {
+    try {
+      const previous = new URL(document.referrer);
+      const candidate = previous.pathname.split('/')[1];
+      if (previous.origin === location.origin && available.includes(candidate)) selected = candidate;
+    } catch (_) {}
+    if (!selected) {
+      for (const language of navigator.languages || [navigator.language]) {
+        const tag = String(language || '').toLowerCase().replaceAll('_', '-');
+        selected = available.find(key => key.toLowerCase() === tag || locales[key].htmlLang.toLowerCase() === tag)
+          || available.find(key => key.toLowerCase() === tag.split('-')[0]);
+        if (selected) break;
+      }
+    }
+  }
+  location.replace('/' + (selected || defaultLocale) + '/#contact');
+})();
+</script><noscript><meta http-equiv="refresh" content="0;url=/en/#contact"></noscript></head><body><p>Redirecting to <a href="/en/#contact">contact</a>...</p></body></html>

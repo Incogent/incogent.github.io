@@ -26,6 +26,7 @@ node scripts/validate-i18n.mjs
 node scripts/build-i18n.mjs
 node scripts/validate-site.mjs
 node --test scripts/test-pricing.mjs
+node --test scripts/test-contact-redirect.mjs
 ```
 
 ## Blackbird regional checkout preparation
