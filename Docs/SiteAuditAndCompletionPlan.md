@@ -1,6 +1,15 @@
 # Incogent Site Completion Plan
 
-Last updated: 2026-12-23
+Last updated: 2026-12-27
+
+## Rainbow Lagoon browser playtest (2026-12-27)
+
+- [x] Prepared the Rainbow Lagoon 0.12.288 release under `rainbowlagoon/` from game commit `ee40373`. The single-threaded WebAssembly build downloads about 72 MiB at startup, down from about 141 MiB. Later campaign map artwork and backdrops download from `content/<version>/` as needed.
+- [x] Checked both the opening level and a later chapter in headless Chrome. The level checkpoint and lesson state survived reload. A temporary HTTP 503 for the Mango Grove art recovered on retry. The web footer omits the Defold link and the bundle retains the license and the in-game Credits entry.
+- [x] Site generation, policy, localization, site, documentation, pricing, and redirect checks passed. The Blackbird EULA matches the authoritative source byte for byte.
+- [ ] The owner or publishing agent will commit the bundle and push the site to `main`. Verify `https://incogent.io/rainbowlagoon` after GitHub Pages publishes it. The domain currently redirects bare-domain requests to `www.incogent.io`.
+
+Build with `python tools/build.py html5` in the game checkout. Copy the complete `dist/html5/RainbowLagoon/` output into the site's `rainbowlagoon/` folder, including its versioned content, archive, runtime, and notices.
 
 ## Language-aware contact shortcut (2026-12-23)
 
